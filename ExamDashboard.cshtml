@@ -1,0 +1,60 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+
+    <title>ExamDashboard</title>
+    <style>
+        body {
+            background-image: url('/Content/img/360_F_439133763_FrLdhZsd5aGC23r9ATARuKJBr8ifZjIe.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        h1 {
+            font-family: 'Century Gothic';
+            color: #79b8f7;
+        }
+
+
+    </style>
+
+   
+</head>
+<body>
+
+
+    @if (@ViewBag.error != null)
+    {
+        <div class="alert alert-danger">
+            <strong>Geska!</strong>
+        </div>
+    }
+
+
+
+
+
+    @using (Html.BeginForm())
+    {
+
+
+        <div class="container">
+            <br />
+
+            <h1>Udji u sobu za ispit ! </h1><br />
+            <input type="text" id="room" name="room" placeholder="Nalepi link" class="form-control" /><br /><br />
+            <input type="submit" value="Uloguj se" class="btn btn-success" />
+        </div>
+    }
+</body>
+</html>

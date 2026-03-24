@@ -1,0 +1,31 @@
+﻿@model List<QuizApp.Models.ExamReportViewModel>
+
+@{
+    ViewBag.Title = "Izveštaj o testiranju";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2 class="text-center mt-4">Izveštaj o testiranju</h2>
+<table class="table table-bordered table-hover mt-3">
+    <thead class="thead-dark">
+        <tr>
+            <th>Student</th>
+            <th>Ispit</th>
+            <th>Poeni</th>
+            <th>Datum polaganja</th>
+            <th>Vreme Polaganja</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Student</td>
+                <td>@item.Ispit</td>
+                <td>@item.Poeni</td>
+               
+            </tr>
+        }
+    </tbody>
+</table>

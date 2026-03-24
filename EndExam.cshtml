@@ -1,0 +1,38 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>EndExam</title>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+
+    <style>
+        .prva {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 text-center bg-light p-5 rounded-4 shadow-lg animate__animated animate__fadeIn">
+            <h1 class="display-4 fw-bold text-success">🎉 Završili ste test!</h1>
+            <hr class="my-4">
+            <h2 class="h4 text-dark">Odgovorili ste tačno na:</h2>
+            <h2 class="display-5 fw-bold text-primary">@TempData["score"] pitanja!</h2>
+            <a href="@Url.Action("ViewResults", "Home", new { examId = TempData["examId"] })" class="btn btn-success mt-4">Pogledaj rezultate</a>
+
+
+            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-primary mt-4">🔙 Vrati se na početnu</a>
+        </div>
+    </div>
+</body>
+</html>

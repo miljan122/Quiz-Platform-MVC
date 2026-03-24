@@ -1,0 +1,94 @@
+﻿@model IEnumerable<QuizApp.Models.tbl_question>
+
+@{
+    ViewBag.Title = "ViewAllQuestions";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Vidi Ceo Test !</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.q_text)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QA)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QB)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QC)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QD)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QCorrectAns)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.tbl_category1.car_name)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.q_text)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QA)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QB)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QC)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QD)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QCorrectAns)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.tbl_category1.car_name)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.q_id }) |
+                @Html.ActionLink("Details", "Details", new { id = item.q_id }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.q_id })
+            </td>
+
+        </tr>
+    }
+
+</table>
+
+@if (ViewBag.TotalPages > 1)
+{
+    <nav aria-label="Paginacija">
+        <ul class="pagination">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                if (i == ViewBag.CurrentPage)
+                {
+                    <li class="page-item active"><span class="page-link">@i</span></li>
+                }
+                else
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("ViewAllQuestions", new { id = ViewBag.CategoryId, page = i })">@i</a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+}
+

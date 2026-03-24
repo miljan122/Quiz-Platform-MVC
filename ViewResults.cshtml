@@ -1,0 +1,38 @@
+﻿@model List<QuizApp.Models.AnswerResultViewModel>
+
+<h2>Rezultati testa</h2>
+
+@if (Model.Count == 0)
+{
+    <p>Nema odgovora za prikaz.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <tr>
+            <th>Pitanje</th>
+            <th>Vaš odgovor</th>
+            <th>Tačan odgovor</th>
+            <th>Tačno?</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Question</td>
+                <td>@item.SelectedAnswer</td>
+                <td>@item.CorrectAnswer</td>
+                <td>
+                    @if (item.IsCorrect)
+                    {
+                        <span style="color: green;">✔️</span>
+                    }
+                    else
+                    {
+                        <span style="color: red;">❌</span>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-primary mt-4">🔙 Vrati se na početnu</a>
+}

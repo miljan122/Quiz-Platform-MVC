@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b327204709194393808bae832c12570d" Name="Diagram1">
+        <EntityTypeShape EntityType="QuizAppModel1.student" Width="1.5" PointX="0.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuizAppModel1.tbl_admin" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuizAppModel1.tbl_question" Width="1.5" PointX="2.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuizAppModel1.tbl_setExam" Width="1.5" PointX="3" PointY="0.875" IsExpanded="true" />
+        <AssociationConnector Association="QuizAppModel1.FK__tbl_setEx__exam___5812160E" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="QuizAppModel1.tbl_category1" Width="1.5" PointX="3" PointY="8.625" />
+        <AssociationConnector Association="QuizAppModel1.FK__tbl_categ__cat_f__619B8048" />
+        <AssociationConnector Association="QuizAppModel1.fk_q_catid" />
+        <EntityTypeShape EntityType="QuizAppModel1.tbl_category" Width="1.5" PointX="3" PointY="11.875" />
+        <AssociationConnector Association="QuizAppModel1.FK__tbl_categ__cat_f__5CD6CB2B" />
+        <AssociationConnector Association="QuizAppModel1.FK__tbl_setEx__exam___6E01572D" />
+        <EntityTypeShape EntityType="QuizAppModel1.student_answer" Width="1.5" PointX="5.25" PointY="3.125" />
+        <AssociationConnector Association="QuizAppModel1.FK__student_a__sa_fk__02FC7413" />
+        <AssociationConnector Association="QuizAppModel1.FK__student_a__sa_fk__03F0984C" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

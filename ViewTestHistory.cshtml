@@ -1,0 +1,98 @@
+﻿@using PagedList.Mvc
+@using PagedList
+@model IPagedList<QuizApp.Models.ExamReportViewModel>
+
+
+@{
+    ViewBag.Title = "Istorija testova";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<title></title>
+<style>
+    .pagination {
+        padding-left: 0;
+        list-style: none;
+        display: flex;
+        gap: 6px;
+    }
+
+        .pagination li {
+            display: inline;
+        }
+
+            .pagination li a,
+            .pagination li span {
+                display: inline-block;
+                padding: 6px 12px;
+                color: #0d6efd;
+                text-decoration: none;
+                border: 1px solid #dee2e6;
+                border-radius: 6px;
+                font-size: 0.9rem;
+                min-width: 36px;
+                text-align: center;
+            }
+
+                .pagination li a:hover {
+                    background-color: #0d6efd;
+                    color: white;
+                    transition: 0.2s;
+                }
+
+        .pagination .active span {
+            background-color: #0d6efd;
+            color: white;
+            border-color: #0d6efd;
+        }
+
+</style>
+<h2>Istorija testova</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Ispit</th>
+            <th>Poeni</th>
+            <th>Datum</th>
+            <th>Vreme polaganja</th>
+            <th>Detalji</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Student</td>
+                <td>@item.Ispit</td>
+                <td>@item.Poeni</td>
+                <td>@(item.Datum.HasValue ? item.Datum.Value.ToString("dd.MM.yyyy"):"")</td>
+                <td>@(item.Datum.HasValue ? item.Datum.Value.ToString("HH:mm") : "")</td>
+
+
+                <td>
+                    <a href="@Url.Action("ViewResults", "Home", new { examId = item.ExamId })" class="btn btn-info">Pogledaj rezultate</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-center mt-4">
+    @Html.PagedListPager(Model, page => Url.Action("ViewTestHistory", new { page }), new PagedListRenderOptions
+    {
+        UlElementClasses = new[] { "pagination" },
+        LiElementClasses = new[] { "page-item" },
+        DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+        DisplayLinkToLastPage = PagedListDisplayMode.Always,
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToIndividualPages = true,
+        DisplayEllipsesWhenNotShowingAllPageNumbers = true
+    })
+</div>
+
+
+

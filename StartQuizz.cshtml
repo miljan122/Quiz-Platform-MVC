@@ -1,0 +1,161 @@
+﻿@model QuizApp.Models.tbl_question
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <title>StartQuizz</title>
+    <style>
+        body {
+            background-image: url('/Content/img/blue-question-mark-background-with-text-space-quiz-symbol-vector.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+
+    <style>
+        /* Stil za prikazivanje tajmera */
+        #timer {
+            font-size: 2rem;
+            color: red;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+
+
+
+    <style>
+        .option-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            padding: 10px 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background-color: white;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            text-align: left;
+        }
+
+            .option-btn:hover {
+                border-color: #28a745;
+            }
+
+            .option-btn.active {
+                background-color: #28a745;
+                color: white;
+                border-color: #28a745;
+            }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const buttons = document.querySelectorAll(".option-btn");
+            const hiddenInput = document.querySelector("input[name='SelectedOption']");
+
+            buttons.forEach(button => {
+                button.addEventListener("click", function () {
+                    // Ukloni aktivnu klasu sa svih
+                    buttons.forEach(btn => btn.classList.remove("active"));
+
+                    // Postavi aktivnu klasu na kliknuto dugme
+                    this.classList.add("active");
+
+                    // Postavi vrednost u hidden input
+                    hiddenInput.value = this.dataset.value;
+                });
+            });
+        });
+    </script>
+
+
+
+
+
+</head>
+<body>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+
+        <div class="container" style="width:40%">
+            <div id="timer">01:00</div>
+            <div class="row">
+                <div class="container" style="margin:0 auto; margin-top:50px">
+                    <div class="row">
+                        <h2>@Model.q_text</h2>
+
+                        <div class="option-buttons">
+                            <button type="button" class="option-btn" data-value="A">@Model.QA</button>
+                            <button type="button" class="option-btn" data-value="B">@Model.QB</button>
+                            <button type="button" class="option-btn" data-value="C">@Model.QC</button>
+                            <button type="button" class="option-btn" data-value="D">@Model.QD</button>
+                        </div>
+
+                        @Html.HiddenFor(x => x.SelectedOption)
+
+                        <div class="row">
+                            <input type="submit" value="Odgovori" class="btn btn-success btn-sm" style="width:150px; height:40px " />
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+    }
+
+    <a href="@Url.Action("Index")"
+       class="btn btn-danger position-relative"
+       style="bottom: 1rem; left: 1rem; z-index: 1050;">
+        Vrati se na početnu
+    </a>
+
+    <script>
+        let timeRemaining = 1800; // 5 minuta u sekundama
+        const timerElement = document.getElementById("timer");
+
+        // Funkcija koja osvežava tajmer
+        function updateTimer() {
+            let minutes = Math.floor(timeRemaining / 60);
+            let seconds = timeRemaining % 60;
+            if (seconds < 10) {
+                seconds = "0" + seconds;
+            }
+            timerElement.textContent = `${minutes}:${seconds}`;
+
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert("Vreme je isteklo!");
+                // Automatski završavanje testa
+                document.forms[0].submit(); // Submittujemo formu da se završi test
+            } else {
+                timeRemaining--;
+            }
+        }
+
+        // Pokretanje tajmera
+        const timerInterval = setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>

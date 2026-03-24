@@ -1,0 +1,82 @@
+﻿@model QuizApp.Models.student
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <title>sregister</title>
+</head>
+<body>
+    <div class="container-fluid">
+
+        <div class="row">
+
+
+
+
+            <div class="col-lg-8 col-md-8 col-sm-8">
+
+                @if (ViewBag.msg != null)
+                {
+                    <div class="alert alert-danger">
+                        <strong>Geska!</strong> @ViewBag.msg
+                    </div>
+                }
+
+                <h2>Registracija</h2>
+
+
+
+
+
+                <div class="container" style="width:40%;">
+
+                    @using (Html.BeginForm("sregister", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            @*<input type="email" class="form-control" id="email" placeholder="Unesi Email" name="email" />*@
+                            @Html.TextBoxFor(x => x.std_name, htmlAttributes: new { @class = "form-control" })
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Lozinka</label>
+                            @*<input type="password" class="form-control" id="pwd" placeholder="Unesi Lozinku" name="pswd" />*@
+                            @Html.PasswordFor(x => x.std_password, htmlAttributes: new { @class = "form-control" })
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Ubaci Fotografiju</label>
+                            @*<input type="password" class="form-control" id="pwd" placeholder="Unesi Lozinku" name="pswd" />*@
+                            <input type="file" class="form-control btn btn-info" id="imgfile" name="imgfile" />
+
+                        </div><br />
+
+                        <input type="submit" value="Napravi nalog" class="btn btn-primary" />
+
+                    }
+                </div>
+
+                <div class="col-lg-4 col-md-4 col-sm-4">
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+    </div>
+</body>
+</html>
